@@ -29,6 +29,7 @@
   <h1>Decisions, loops and functions</h1>
   <p class="sub">How a program reacts to data, repeats work, and wraps logic up to reuse. Same two languages, same code along.</p>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> Today: decisions, loops and functions, in the same two languages, with the same code along.</p>
     <p><b>Before class:</b> this deck open in <b>Chrome</b>, internet on. Your terminal: Docker running, <code>node:18-alpine</code> and <code>python:3.11-slim</code> pulled.</p>
     <p>Press <b>T</b>. Students open VS Code; new folder <code>functional</code> (<code>mkdir functional</code>, <code>cd functional</code>, <code>code .</code>), Docker Desktop running.</p>
     <p><b>Docker, like Lecture 1:</b> inside <code>functional/</code>, students make <code>js/</code> and <code>python/</code>, each with its <code>Dockerfile</code> (Code Lab 2 has them). One terminal <code>cd js</code>, the other <code>cd python</code>. Every run: <code>docker build -t js-functional .</code> then <code>docker run --rm --init js-functional node compare.js</code> (Python: <code>py-functional</code>, <code>python3</code>). Rebuild after every edit.</p>
@@ -45,6 +46,7 @@
   </ul>
   <p>Today: comparisons → decisions → loops → functions → filter, sort and map.</p>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> You already think in if and else. The plan for today: comparisons, decisions, loops, then functions.</p>
     <p>The curriculum's gym example. "You make this decision without thinking. Today you write it down for a computer."</p>
     <p>"The goal isn't memorizing syntax. It's knowing <b>when and why</b> to use each one."</p>
   </aside>
@@ -86,6 +88,7 @@ True True
 False</script>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> We compare values and see that every comparison gives true or false.</p>
     <p><b>** CODE ALONG, about 3 minutes. **</b> Students: <code>compare.js</code>, <code>compare.py</code>.</p>
     <div class="typecode"><p class="th">TYPE THIS, in order</p>
     <p class="tf"><b>js/compare.js</b> · part 1</p>
@@ -165,6 +168,7 @@ This adult can drink</script>
 cook a meal</script>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> We use those comparisons to make decisions with if, else if and else.</p>
     <p><b>** CODE ALONG, about 5 minutes. **</b> Students: <code>conditionals.js</code>, <code>conditionals.py</code>.</p>
     <div class="typecode"><p class="th">TYPE THIS, in order</p>
     <p class="tf"><b>js/conditionals.js</b> · part 1</p>
@@ -227,6 +231,7 @@ docker run --rm --init py-functional python3 conditionals.py</pre>
   <img src="../diagrams/JP2-01-if-flow.png" alt="if, else if, else: the first true branch wins. score = 85. Is score at least 90? No. Is score at least 70? Yes, so it prints Pass. Otherwise it would print Fail. Spelling: JS uses if (…) { }, else if (…) { }, else { }; Python uses if …:, elif …:, else:. AND is &amp;&amp; or and; OR is || or or. Put the strictest check first: 85 would also pass at least 70.">
   <div class="src">diagrams/JP2-01-if-flow.tldr</div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> A picture of how the code picks one path through an if.</p>
     <p>"Top to bottom; the first true one wins, the rest are skipped. That's why the 90 check goes first."</p>
     <p>Conditionals are everywhere: login checks, feature flags, error handling, game logic, API responses.</p>
   </aside>
@@ -281,6 +286,7 @@ blue
 2 blue</script>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> We loop over a list three ways: by value, by index, or both.</p>
     <p><b>** CODE ALONG, about 5 minutes. **</b> Students: <code>loops.js</code>, <code>loops.py</code>. Run after each pair.</p>
     <div class="typecode"><p class="th">TYPE THIS, in order</p>
     <p class="tf"><b>js/loops.js</b> · part 1</p>
@@ -372,6 +378,7 @@ age 30
 2</script>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> We loop over an object or dict, then use a while loop.</p>
     <p><b>** CODE ALONG, about 4 minutes. **</b> Students: <code>more-loops.js</code>, <code>more-loops.py</code>.</p>
     <div class="typecode"><p class="th">TYPE THIS, in order</p>
     <p class="tf"><b>js/more-loops.js</b> · part 1</p>
@@ -429,6 +436,7 @@ docker run --rm --init py-functional python3 more-loops.py</pre>
   </table>
   <p class="bottomline">The trap: JS <code>for…in</code> on a list gives indexes, not values.</p>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> Which loop to pick for each job, in both languages.</p>
     <p>The yellow row is the one to remember. JS <code>of</code> = values, Python <code>in</code> = values.</p>
     <p>The activity's card 5 is exactly this trap.</p>
   </aside>
@@ -445,6 +453,7 @@ docker run --rm --init py-functional python3 more-loops.py</pre>
   </ol>
   <p class="muted small" style="margin-top:24px">Page: activity-what-prints/</p>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> Activity: a few lines of code appear, and everyone picks what prints.</p>
     <p>About 30 seconds a card; the first 6 are the core set. Space reveals.</p>
     <p>Every answer was run in Node and Python. Answers are also in your Notes (teacher guide).</p>
     <p>Optional: if a card sparks debate, open the <b>Playground</b> page and run it.</p>
@@ -517,6 +526,7 @@ Good Afternoon
 Good Afternoon Sam</script>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> We wrap logic in functions: write it once, call it often.</p>
     <p><b>** CODE ALONG, about 5 minutes. **</b> Students: <code>functions.js</code>, <code>functions.py</code>.</p>
     <div class="typecode"><p class="th">TYPE THIS, in order</p>
     <p class="tf"><b>js/functions.js</b> · part 1</p>
@@ -573,6 +583,7 @@ docker run --rm --init py-functional python3 functions.py</pre>
   <img src="../diagrams/JP2-02-function-machine.png" alt="A function is a machine: arguments in, a return value out. The argument &quot;Sam&quot; is passed in a call to greet(name), where name is the parameter (the placeholder), and return &quot;Good Afternoon &quot; + name sends back the return value &quot;Good Afternoon Sam&quot;. print or console.log only shows text in the terminal; the caller gets nothing back: undefined in JS, None in Python. return hands the value back to the caller: let message = greet(&quot;Sam&quot;) and now message holds it. JS: function greet(name) { … }. Python: def greet(name): …">
   <div class="src">diagrams/JP2-02-function-machine.tldr</div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> A picture of a function as a machine: input goes in, a return value comes out.</p>
     <p>"<b>Parameters</b> are placeholders. <b>Arguments</b> are the real values you pass in."</p>
     <p>"Printing is not returning." That one line saves hours on the homework: the spec files check what you <b>return</b>.</p>
   </aside>
@@ -606,6 +617,7 @@ print(sorted_nums, nums)</script>
 [1, 2, 3, 4] [3, 1, 4, 2]</script>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> The short ways to write functions: arrow and lambda, then filter, sort and map.</p>
     <p><b>** CODE ALONG, about 4 minutes. **</b> Students: <code>functional.js</code>, <code>functional.py</code>.</p>
     <div class="typecode"><p class="th">TYPE THIS, in order</p>
     <p class="tf"><b>js/functional.js</b> · part 1</p>
@@ -658,6 +670,7 @@ docker run --rm --init py-functional python3 functional.py</pre>
   </table>
   <p class="bottomline cvd-bl">JS <code>.sort()</code> alone sorts as <b>text</b>: <code>[10, 9, 1]</code> → <code>[1, 10, 9]</code><br>Always add <code>(a, b) =&gt; a - b</code></p>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> Does it make a new list, or change yours? Constructive vs destructive.</p>
     <p>"<b>Constructive</b> builds a new list. <b>Destructive</b> changes the one you have." Same idea as mutable from Lecture 1.</p>
     <ul>
       <li>Read it <b>row by row</b>: same task, JS on the left, Python on the right. Green rows leave <code>nums</code> alone; the red row changes it.</li>
@@ -682,6 +695,7 @@ docker run --rm --init py-functional python3 functional.py</pre>
   </ol>
   <p class="bottomline">Done = every line of the spec prints True / true. Then 50 FreeCodeCamp steps.</p>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> Walk through Homework Part II, top to bottom.</p>
     <p>Full steps on the class site (Homework Part II): fork → clone → open → code → run the spec → push.</p>
     <p>"Spec files check your <b>return</b> value. If you print instead of return, you'll see <code>false</code>."</p>
   </aside>
