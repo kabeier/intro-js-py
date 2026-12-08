@@ -3,354 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Code Lab 1 · JS & Python Fundamentals</title>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://codeplatoon.github.io/se-immersive-live-slides/intro-js-py/lecture-1-js-python-fundamentals/code-lab/">
+<title>Moved · Code Platoon Lectures</title>
 <style>
-  :root { --paper:#f4f6f9; --grid:#dce3ee; --ink:#1b2230; --muted:#5b6577; --blue:#2552c9; --green:#13795b; --sticky:#ffe76a; --red:#b3261e; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: var(--ink); font-size: 18px; line-height: 1.55;
-    background: var(--paper) linear-gradient(var(--grid) 1px, transparent 1px) -1px -1px / 40px 40px,
-                linear-gradient(90deg, var(--grid) 1px, transparent 1px) -1px -1px / 40px 40px; }
-  main { max-width: 900px; margin: 0 auto; padding: 48px 28px 80px; }
-  .back { color: var(--blue); font-weight: 700; }
-  h1 { font: 800 clamp(40px, 6vw, 64px)/0.98 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em; margin: 18px 0 14px; }
-  .lede { color: var(--muted); font-size: 20px; margin: 0 0 28px; max-width: 62ch; }
-  h2 { font: 800 28px/1.15 'Bricolage Grotesque', sans-serif; margin: 0 0 10px; }
-  h3 { font: 800 21px 'Bricolage Grotesque', sans-serif; margin: 26px 0 6px; }
-  section { background: #fff; border: 2px solid var(--ink); border-radius: 4px; padding: 28px; margin-bottom: 28px; }
-  section > p { margin: 0 0 14px; }
-  .choose { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
-  .choose a { display: block; background: #fff; border: 2px solid var(--grid); border-radius: 4px; padding: 16px 18px; color: var(--ink); text-decoration: none; }
-  .choose a:hover, .choose a:focus-visible { border-color: var(--blue); }
-  .choose b { display: block; color: var(--blue); font-size: 20px; }
-  .choose span { color: var(--muted); font-size: 16px; }
-  @media (max-width: 700px) { .choose { grid-template-columns: 1fr; } }
-  ol.steps { padding-left: 1.4em; margin: 0 0 8px; }
-  ol.steps > li { margin-bottom: 14px; }
-  ol.steps > li::marker { font-weight: 700; color: var(--blue); }
-  code { font-size: 0.9em; background: #e8ecf3; padding: 1px 5px; border-radius: 3px; }
-  .cmdwrap { position: relative; margin: 8px 0 6px; }
-  pre.cmd { background: var(--ink); color: #fff; padding: 16px 18px; padding-right: 90px; border-radius: 4px; overflow-x: auto; margin: 0; font-size: 15px; }
-  pre.cmd code { background: none; padding: 0; }
-  pre.json { max-height: 420px; }
-  pre.pic { background: #fff; border: 2px solid var(--grid); border-radius: 4px; padding: 14px 18px; overflow-x: auto; font-size: 15px; margin: 8px 0 14px; }
-  .copy { position: absolute; top: 10px; right: 10px; font: 700 14px 'Atkinson Hyperlegible'; padding: 6px 12px; border-radius: 4px; border: 0; background: var(--sticky); color: var(--ink); cursor: pointer; }
-  .note { margin: 10px 0 0; padding: 14px 18px; background: var(--sticky); transform: rotate(-0.4deg); }
-  .req { border: 2px solid var(--grid); border-radius: 4px; padding: 16px 18px; margin: 14px 0; }
-  .req h3 { margin: 0 0 8px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .method { font: 700 15px 'Atkinson Hyperlegible'; color: #fff; background: var(--blue); padding: 2px 8px; border-radius: 3px; }
-  .method.post { background: var(--green); }
-  .req dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; }
-  .req dt { font-weight: 700; color: var(--muted); }
-  .req dd { margin: 0; overflow-wrap: anywhere; }
-  .expect { color: var(--green); font-weight: 700; }
-  .bad { color: var(--red); font-weight: 700; }
-  table { width: 100%; border-collapse: collapse; font-size: 16px; }
-  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
-  th { font-size: 15px; color: var(--muted); }
-  .dl { display: inline-block; background: var(--sticky); color: var(--ink); font-weight: 700; text-decoration: none; padding: 12px 18px; border-radius: 4px; margin: 4px 0 10px; }
-  details { margin-top: 10px; } summary { cursor: pointer; font-weight: 700; color: var(--blue); }
-  a { color: var(--blue); }
-  a:focus-visible, summary:focus-visible, .copy:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-
-  pre.see { background: #fff; border: 2px solid var(--grid); border-left: 8px solid var(--green); border-radius: 4px; padding: 12px 16px; overflow-x: auto; font-size: 15px; margin: 6px 0 12px; }
-  pre.see .e { color: var(--red); white-space: pre-wrap; }
-  .label { font-weight: 700; color: var(--green); font-size: 15px; margin-top: 6px; }
-  .os { display: grid; grid-template-columns: 1fr; gap: 0 20px; }
-  .os h4 { margin: 6px 0 2px; font-size: 16px; }
-  @media (max-width: 700px) { .os { grid-template-columns: 1fr; } }
-  section h2 .n { color: var(--blue); }
-  td code { overflow-wrap: anywhere; }
-  .os > div, ol.steps > li { min-width: 0; }
-  @media (max-width: 700px) { table { display: block; overflow-x: auto; } section { padding: 18px; } }
+:root { --on-accent:#fff; --bg:#f6f7f9; --card:#fff; --ink:#1b2230; --muted:#5b6475; --accent:#1f5eff; --line:#dde1e8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#12151b; --card:#1b2029; --ink:#e8ebf1; --muted:#9aa3b2; --accent:#7ea2ff; --line:#2c3341; --on-accent:#0b1020; } }
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--ink);
+       font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding:16px; }
+main { max-width:640px; width:100%; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:36px 32px; }
+.tag { display:inline-block; font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+h1 { font-size:30px; line-height:1.2; margin:0 0 12px; }
+p { margin:0 0 16px; color:var(--muted); }
+a.go { display:block; margin:20px 0; padding:16px 18px; border-radius:10px; background:var(--accent); color:var(--on-accent); text-decoration:none;
+       font-weight:600; word-break:break-all; }
+a.go:hover { filter:brightness(1.08); }
+.old { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:14px; text-decoration:line-through; color:var(--muted); word-break:break-all; }
+.hub { font-size:16px; }
+.hub a { color:var(--accent); }
 </style>
 </head>
 <body>
 <main>
-  <a class="back" href="../../">← JS &amp; Python home</a>
-  <h1>Code Lab 1: variables and data types</h1>
-  <p class="lede">Type along with Lecture 1. Each section is one pair of files: a <code>.js</code> and a <code>.py</code> that do the same thing. Every block has a Copy button and shows what you should see when you run it. Type it yourself first: your fingers learn the syntax.</p>
-
-  <div class="choose">
-    <a href="#s1"><b>In class</b><span>Sections 1–5 follow the slides.</span></a>
-    <a href="#breaks"><b>Something broke?</b><span>Jump to the table at the bottom.</span></a>
-  </div>
-
-  <section>
-    <h2>Before you start</h2>
-    <ol class="steps">
-      <li>Make the folders and open them in VS Code: <code>js/</code> for every JavaScript file, <code>python/</code> for every Python file.
-        <div class="cmdwrap"><pre class="cmd"><code>mkdir fundamentals
-cd fundamentals
-mkdir js python
-code .</code></pre><button type="button" class="copy">Copy</button></div>
-        <code>code: command not found</code>? Open VS Code, then <b>File → Open Folder</b> and pick <code>fundamentals</code>.</li>
-      <li>Docker is running (Mac/Windows: open Docker Desktop first). In VS Code's terminal (<b>Ctrl+`</b>):
-        <div class="cmdwrap"><pre class="cmd"><code>docker --version
-docker run --rm hello-world
-docker pull node:18-alpine
-docker pull python:3.11-slim</code></pre><button type="button" class="copy">Copy</button></div>
-        You don't need Node or Python installed: Docker brings them.</li>
-    </ol>
-  </section>
-
-  <section id="docker">
-    <h2>The two Dockerfiles</h2>
-    <p>The lesson's Dockerfiles, with one change: <code>COPY . .</code> copies every file in the folder, so one image can run any of today's files. Each one lives in its own folder and is named just <code>Dockerfile</code>, so <code>docker build</code> finds it by itself.</p>
-<pre class="see">fundamentals/
-├── js/
-│   ├── Dockerfile
-│   └── example.js   (and every .js file today)
-└── python/
-    ├── Dockerfile
-    └── example.py   (and every .py file today)</pre>
-    <p class="label">js/Dockerfile</p>
-    <div class="cmdwrap"><pre class="cmd"><code>FROM node:18-alpine
-WORKDIR /app
-COPY . .
-CMD ["node", "example.js"]</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="label">python/Dockerfile</p>
-    <div class="cmdwrap"><pre class="cmd"><code>FROM python:3.11-slim
-WORKDIR /app
-COPY . .
-CMD ["python3", "example.py"]</code></pre><button type="button" class="copy">Copy</button></div>
-    <p><b>Two terminals</b> (VS Code: the <b>+</b> or split button in the terminal panel): one for each folder. They stay there all lecture.</p>
-    <div class="cmdwrap"><pre class="cmd"><code>cd js</code></pre><button type="button" class="copy">Copy</button></div>
-    <div class="cmdwrap"><pre class="cmd"><code>cd python</code></pre><button type="button" class="copy">Copy</button></div>
-    <p><b>Every time you run a file:</b> build, then run. The words after the image name replace the CMD, so the same image runs any file. <b>--init</b> lets Ctrl+C stop a program (without it, Ctrl+C can't stop Node inside a container).</p>
-    <div class="cmdwrap"><pre class="cmd"><code>docker build -t js-fundamentals .
-docker run --rm --init js-fundamentals node example.js</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="note"><b>Edited a file? Build again.</b> COPY is a snapshot taken at build time: without a rebuild the image still has your old code (Monday's lesson). Mac/Linux: <code>docker build … &amp;&amp; docker run …</code> does both in one line, and ↑ repeats it. Or try a snippet in the <a href="../../playground/" target="_blank" rel="noopener">Playground</a>.</p>
-  </section>
-
-  <section id="s1">
-    <h2><span class="n">1 ·</span> Your first two files</h2>
-    <p>New files: <code>js/example.js</code> and <code>python/example.py</code>. Type each block yourself (copy only if you fall behind), save, then build and run: the <code>.js</code> file in your <code>js/</code> terminal, the <code>.py</code> file in your <code>python/</code> terminal.</p>
-    <p class="label">js/example.js · part 1</p>
-    <div class="cmdwrap"><pre class="cmd"><code>console.log(&quot;Hello from JavaScript&quot;);</code></pre><button type="button" class="copy">Copy</button></div>
-    <div class="cmdwrap"><pre class="cmd"><code>docker build -t js-fundamentals .
-docker run --rm --init js-fundamentals node example.js</code></pre><button type="button" class="copy">Copy</button></div>
-<pre class="see">Hello from JavaScript</pre>
-    <p class="label">python/example.py · part 1</p>
-    <div class="cmdwrap"><pre class="cmd"><code>print(&quot;Hello from Python&quot;)</code></pre><button type="button" class="copy">Copy</button></div>
-    <div class="cmdwrap"><pre class="cmd"><code>docker build -t py-fundamentals .
-docker run --rm --init py-fundamentals python3 example.py</code></pre><button type="button" class="copy">Copy</button></div>
-<pre class="see">Hello from Python</pre>
-  </section>
-
-  <section id="s2">
-    <h2><span class="n">2 ·</span> Variables and naming</h2>
-    <p>New files: <code>js/variables.js</code> and <code>python/variables.py</code>. Type each block yourself (copy only if you fall behind), save, then build and run: the <code>.js</code> file in your <code>js/</code> terminal, the <code>.py</code> file in your <code>python/</code> terminal.</p>
-    <p class="label">js/variables.js · part 1</p>
-    <div class="cmdwrap"><pre class="cmd"><code>let userName = &quot;Alex&quot;;
-console.log(userName);</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="label">js/variables.js · part 2 (add below)</p>
-    <div class="cmdwrap"><pre class="cmd"><code>// change what&#x27;s in the box (no let the second time)
-userName = &quot;Sam&quot;;
-console.log(userName);</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="label">js/variables.js · part 3 (add below)</p>
-    <div class="cmdwrap"><pre class="cmd"><code>// camelCase for variables, UPPER_CASE for constants
-let favoriteColor = &quot;blue&quot;;
-let MAX_USERS = 30;
-console.log(favoriteColor, MAX_USERS);</code></pre><button type="button" class="copy">Copy</button></div>
-    <div class="cmdwrap"><pre class="cmd"><code>docker build -t js-fundamentals .
-docker run --rm --init js-fundamentals node variables.js</code></pre><button type="button" class="copy">Copy</button></div>
-<pre class="see">Alex
-Sam
-blue 30</pre>
-    <p class="label">python/variables.py · part 1</p>
-    <div class="cmdwrap"><pre class="cmd"><code>user_name = &quot;Alex&quot;
-print(user_name)</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="label">python/variables.py · part 2 (add below)</p>
-    <div class="cmdwrap"><pre class="cmd"><code># change what&#x27;s in the box
-user_name = &quot;Sam&quot;
-print(user_name)</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="label">python/variables.py · part 3 (add below)</p>
-    <div class="cmdwrap"><pre class="cmd"><code># snake_case for variables, UPPER_CASE for constants
-favorite_color = &quot;blue&quot;
-MAX_USERS = 30
-print(favorite_color, MAX_USERS)</code></pre><button type="button" class="copy">Copy</button></div>
-    <div class="cmdwrap"><pre class="cmd"><code>docker build -t py-fundamentals .
-docker run --rm --init py-fundamentals python3 variables.py</code></pre><button type="button" class="copy">Copy</button></div>
-<pre class="see">Alex
-Sam
-blue 30</pre>
-  </section>
-
-  <section id="s3">
-    <h2><span class="n">3 ·</span> Primitive types: one value each</h2>
-    <p>New files: <code>js/primitives.js</code> and <code>python/primitives.py</code>. Type each block yourself (copy only if you fall behind), save, then build and run: the <code>.js</code> file in your <code>js/</code> terminal, the <code>.py</code> file in your <code>python/</code> terminal.</p>
-    <p class="label">js/primitives.js · part 1</p>
-    <div class="cmdwrap"><pre class="cmd"><code>let message = &quot;Hello, world!&quot;;
-console.log(message);
-let count = 10;
-console.log(count);</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="label">js/primitives.js · part 2 (add below)</p>
-    <div class="cmdwrap"><pre class="cmd"><code>let isActive = true;
-console.log(isActive);
-let data = null;
-console.log(data);</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="label">js/primitives.js · part 3 (add below)</p>
-    <div class="cmdwrap"><pre class="cmd"><code>let price = 9.99;
-console.log(typeof price, typeof count);
-let value;
-console.log(value);</code></pre><button type="button" class="copy">Copy</button></div>
-    <div class="cmdwrap"><pre class="cmd"><code>docker build -t js-fundamentals .
-docker run --rm --init js-fundamentals node primitives.js</code></pre><button type="button" class="copy">Copy</button></div>
-<pre class="see">Hello, world!
-10
-true
-null
-number number
-undefined</pre>
-    <p class="label">python/primitives.py · part 1</p>
-    <div class="cmdwrap"><pre class="cmd"><code>message = &quot;Hello, world!&quot;
-print(message)
-count = 10
-print(count)</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="label">python/primitives.py · part 2 (add below)</p>
-    <div class="cmdwrap"><pre class="cmd"><code>is_active = True
-print(is_active)
-data = None
-print(data)</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="label">python/primitives.py · part 3 (add below)</p>
-    <div class="cmdwrap"><pre class="cmd"><code>price = 9.99
-print(type(price), type(count))</code></pre><button type="button" class="copy">Copy</button></div>
-    <div class="cmdwrap"><pre class="cmd"><code>docker build -t py-fundamentals .
-docker run --rm --init py-fundamentals python3 primitives.py</code></pre><button type="button" class="copy">Copy</button></div>
-<pre class="see">Hello, world!
-10
-True
-None
-&lt;class &#x27;float&#x27;&gt; &lt;class &#x27;int&#x27;&gt;</pre>
-  </section>
-
-  <section id="s4">
-    <h2><span class="n">4 ·</span> Lists, objects and dicts</h2>
-    <p>New files: <code>js/collections.js</code> and <code>python/collections.py</code>. Type each block yourself (copy only if you fall behind), save, then build and run: the <code>.js</code> file in your <code>js/</code> terminal, the <code>.py</code> file in your <code>python/</code> terminal.</p>
-    <p class="label">js/collections.js · part 1</p>
-    <div class="cmdwrap"><pre class="cmd"><code>// idxs         0       1       2
-let colors = [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;];
-console.log(colors);
-console.log(colors[1]);</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="label">js/collections.js · part 2 (add below)</p>
-    <div class="cmdwrap"><pre class="cmd"><code>let user = { name: &quot;Alex&quot;, age: 30 };
-console.log(user);
-console.log(user.name);</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="label">js/collections.js · part 3 (add below)</p>
-    <div class="cmdwrap"><pre class="cmd"><code>// bracket notation: add, then remove
-user[&quot;city&quot;] = &quot;Chicago&quot;;
-delete user.age;
-console.log(user);</code></pre><button type="button" class="copy">Copy</button></div>
-    <div class="cmdwrap"><pre class="cmd"><code>docker build -t js-fundamentals .
-docker run --rm --init js-fundamentals node collections.js</code></pre><button type="button" class="copy">Copy</button></div>
-<pre class="see">[ &#x27;red&#x27;, &#x27;green&#x27;, &#x27;blue&#x27; ]
-green
-{ name: &#x27;Alex&#x27;, age: 30 }
-Alex
-{ name: &#x27;Alex&#x27;, city: &#x27;Chicago&#x27; }</pre>
-    <p class="label">python/collections.py · part 1</p>
-    <div class="cmdwrap"><pre class="cmd"><code># idxs      0       1        2
-colors = [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]
-print(colors)
-print(colors[1])</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="label">python/collections.py · part 2 (add below)</p>
-    <div class="cmdwrap"><pre class="cmd"><code>user = {&quot;name&quot;: &quot;Alex&quot;, &quot;age&quot;: 30}
-print(user)
-print(user.get(&quot;name&quot;))</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="label">python/collections.py · part 3 (add below)</p>
-    <div class="cmdwrap"><pre class="cmd"><code># bracket notation: add, then remove
-user[&quot;city&quot;] = &quot;Chicago&quot;
-del user[&quot;age&quot;]
-print(user)</code></pre><button type="button" class="copy">Copy</button></div>
-    <div class="cmdwrap"><pre class="cmd"><code>docker build -t py-fundamentals .
-docker run --rm --init py-fundamentals python3 collections.py</code></pre><button type="button" class="copy">Copy</button></div>
-<pre class="see">[&#x27;red&#x27;, &#x27;green&#x27;, &#x27;blue&#x27;]
-green
-{&#x27;name&#x27;: &#x27;Alex&#x27;, &#x27;age&#x27;: 30}
-Alex
-{&#x27;name&#x27;: &#x27;Alex&#x27;, &#x27;city&#x27;: &#x27;Chicago&#x27;}</pre>
-  </section>
-
-  <section id="s5">
-    <h2><span class="n">5 ·</span> Can it change?</h2>
-    <p>New files: <code>js/mutable.js</code> and <code>python/mutable.py</code>. Type each block yourself (copy only if you fall behind), save, then build and run: the <code>.js</code> file in your <code>js/</code> terminal, the <code>.py</code> file in your <code>python/</code> terminal.</p>
-    <p class="label">js/mutable.js · part 1</p>
-    <div class="cmdwrap"><pre class="cmd"><code>// a list is mutable: it changes in place
-let colors = [&quot;red&quot;, &quot;green&quot;];
-colors.push(&quot;blue&quot;);
-console.log(colors);</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="label">js/mutable.js · part 2 (add below)</p>
-    <div class="cmdwrap"><pre class="cmd"><code>// a string is immutable: you get a NEW string
-let name = &quot;alex&quot;;
-let loud = name.toUpperCase();
-console.log(name, loud);</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="label">js/mutable.js · part 3 (add below)</p>
-    <div class="cmdwrap"><pre class="cmd"><code>// the bug: two labels, one list
-let copy = colors;
-copy.push(&quot;pink&quot;);
-console.log(colors);</code></pre><button type="button" class="copy">Copy</button></div>
-    <div class="cmdwrap"><pre class="cmd"><code>docker build -t js-fundamentals .
-docker run --rm --init js-fundamentals node mutable.js</code></pre><button type="button" class="copy">Copy</button></div>
-<pre class="see">[ &#x27;red&#x27;, &#x27;green&#x27;, &#x27;blue&#x27; ]
-alex ALEX
-[ &#x27;red&#x27;, &#x27;green&#x27;, &#x27;blue&#x27;, &#x27;pink&#x27; ]</pre>
-    <p class="label">python/mutable.py · part 1</p>
-    <div class="cmdwrap"><pre class="cmd"><code># a list is mutable: it changes in place
-colors = [&quot;red&quot;, &quot;green&quot;]
-colors.append(&quot;blue&quot;)
-print(colors)</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="label">python/mutable.py · part 2 (add below)</p>
-    <div class="cmdwrap"><pre class="cmd"><code># a string is immutable: you get a NEW string
-name = &quot;alex&quot;
-loud = name.upper()
-print(name, loud)</code></pre><button type="button" class="copy">Copy</button></div>
-    <p class="label">python/mutable.py · part 3 (add below)</p>
-    <div class="cmdwrap"><pre class="cmd"><code># the bug: two labels, one list
-copy = colors
-copy.append(&quot;pink&quot;)
-print(colors)</code></pre><button type="button" class="copy">Copy</button></div>
-    <div class="cmdwrap"><pre class="cmd"><code>docker build -t py-fundamentals .
-docker run --rm --init py-fundamentals python3 mutable.py</code></pre><button type="button" class="copy">Copy</button></div>
-<pre class="see">[&#x27;red&#x27;, &#x27;green&#x27;, &#x27;blue&#x27;]
-alex ALEX
-[&#x27;red&#x27;, &#x27;green&#x27;, &#x27;blue&#x27;, &#x27;pink&#x27;]</pre>
-  </section>
-
-
-
-  <section>
-    <h2>Check: you're done when…</h2>
-    <ol class="steps">
-      <li>Your <code>fundamentals</code> folder has <code>js/</code> and <code>python/</code>, each with its <code>Dockerfile</code>, and 10 files in all: <code>example</code>, <code>variables</code>, <code>primitives</code>, <code>collections</code>, <code>mutable</code>, each <code>.js</code> and <code>.py</code></li>
-      <li>Every file builds and runs with Docker in <b>your</b> terminal and prints what this page shows</li>
-      <li>You can say why <code>colors</code> got <code>"pink"</code> in section 5</li>
-    </ol>
-  </section>
-
-  <section id="breaks">
-    <h2>When something breaks</h2>
-    <table>
-      <tr><th>You see</th><th>It means</th><th>Fix</th></tr>
-            <tr><td><code>Cannot connect to the Docker daemon</code></td><td>Docker Desktop isn't running</td><td>Open Docker Desktop and wait, then try again</td></tr>
-      <tr><td>The old output, after you edited the file</td><td>You didn't rebuild: the image has the old copy</td><td><code>docker build …</code> again, then run</td></tr>
-      <tr><td><code>Error: Cannot find module '/app/variables.js'</code> / <code>can't open file '/app/variables.py'</code></td><td>The file is new and the image is old (or the name is misspelled)</td><td>Save, rebuild, run</td></tr>
-      <tr><td><code>pull access denied for js-fundamentals</code></td><td>You ran before building (or the tag is misspelled)</td><td><code>docker build -t js-fundamentals .</code> (in <code>js/</code>)</td></tr>
-      <tr><td><code>failed to read dockerfile: open Dockerfile</code></td><td>The terminal isn't in <code>js/</code> or <code>python/</code>, or the file isn't named exactly <code>Dockerfile</code></td><td><code>pwd</code>, then <code>cd js</code> (or <code>cd python</code>)</td></tr>
-      <tr><td><code>Cannot find module '/app/…'</code> even after a rebuild</td><td>The file is in the wrong folder (a <code>.js</code> file in <code>python/</code>, or in <code>fundamentals/</code> itself)</td><td>Move it into <code>js/</code>, rebuild</td></tr>
-      <tr><td><code>ReferenceError: True is not defined</code></td><td>Python's <code>True</code> in a JS file</td><td>JS is lowercase: <code>true</code>, <code>false</code>, <code>null</code></td></tr>
-      <tr><td><code>NameError: name 'true' is not defined</code></td><td>JS's <code>true</code> in a Python file</td><td>Python is capitalized: <code>True</code>, <code>False</code>, <code>None</code></td></tr>
-      <tr><td><code>SyntaxError: Identifier 'userName' has already been declared</code></td><td><code>let</code> twice for the same name</td><td>Only the first time gets <code>let</code></td></tr>
-      <tr><td><code>ReferenceError: print is not defined</code> / <code>NameError: name 'console' is not defined</code></td><td>Mixed the two languages' print</td><td>JS: <code>console.log()</code> · Python: <code>print()</code></td></tr>
-      <tr><td><code>AttributeError: 'dict' object has no attribute 'name'</code></td><td>Dot notation on a Python dict</td><td><code>user.get("name")</code> or <code>user["name"]</code></td></tr>
-      <tr><td>Nothing changed after you edited</td><td>The file isn't saved</td><td>A dot on the tab = unsaved. Ctrl+S, run again</td></tr>
-    </table>
-  </section>
+  <div class="tag">This page has moved</div>
+  <h1>These slides have a new home</h1>
+  <p>Code Platoon's lecture slides now live in the CodePlatoon GitHub organization. This page is here:</p>
+  <a class="go" id="go" href="https://codeplatoon.github.io/se-immersive-live-slides/intro-js-py/lecture-1-js-python-fundamentals/code-lab/">https://codeplatoon.github.io/se-immersive-live-slides/intro-js-py/lecture-1-js-python-fundamentals/code-lab/</a>
+  <p><b>Update your bookmark.</b> This old address will stop working soon.</p>
+  <p class="old" id="old"></p>
+  <p class="hub">All lectures: <a href="https://codeplatoon.github.io/se-immersive-live-slides/">https://codeplatoon.github.io/se-immersive-live-slides/</a></p>
 </main>
 <script>
-  document.querySelectorAll('.copy').forEach((b) => b.onclick = async () => {
-    await navigator.clipboard.writeText(b.previousElementSibling.innerText.trim()); b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1500)
-  })
-</script>
+  { // keep the slide number (#12) and any ?query on the new link
+    const a = document.getElementById('go')
+    if (location.search || location.hash) { a.href = a.href.split(/[?#]/)[0] + location.search + location.hash; a.textContent = a.href }
+  }
+  document.getElementById('old').textContent = 'Old address: ' + location.href</script>
 </body>
 </html>
